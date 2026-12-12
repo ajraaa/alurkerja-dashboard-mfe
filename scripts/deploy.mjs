@@ -1,8 +1,9 @@
 // Mengirim isi dist/ ke branch gh-pages tanpa menyentuh branch kerja.
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const git = (...a) => execFileSync('git', a, { encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE: '.git/index-pages' } }).trim();
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE: resolve('.git/index-pages') } }).trim();
 writeFileSync('dist/.nojekyll', '');
 git('read-tree', '--empty');
 git('--work-tree=dist', 'add', '-A', '-f', '.');
