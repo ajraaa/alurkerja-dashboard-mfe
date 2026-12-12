@@ -14,7 +14,7 @@ const petunjuk = (tip, isi) => ({
 function batasAtas(maks) {
   if (maks <= 0) return 1;
   const p = 10 ** Math.floor(Math.log10(maks));
-  return [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= maks);
+  return [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10].map((k) => k * p).find((k) => k >= maks);
 }
 
 export function Batang({ baris, kolomLabel, kolomNilai, desimal, klik, tip }) {

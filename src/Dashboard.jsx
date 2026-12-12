@@ -79,7 +79,8 @@ function Rincian({ buka, tutup }) {
 }
 
 export default function Dashboard({ item, alurkerjaParams }) {
-  const config = useMemo(() => ambilConfig(item), [item]);
+  const kunciConfig = JSON.stringify(ambilConfig(item)); // App bisa mengirim objek baru dengan isi yang sama
+  const config = useMemo(() => JSON.parse(kunciConfig), [kunciConfig]);
   const params = alurkerjaParams || {};
   const klien = useMemo(() => buatKlien(params, config), [params.token, params.activeTenant, config]);
   const dashId = config.dashboard_id;
@@ -157,7 +158,7 @@ export default function Dashboard({ item, alurkerjaParams }) {
     <div className="dbx" ref={akar}>
       <style>{CSS}</style>
       <header className="dbx-kepala">
-        <div><h2>{config.judul || dash?.name || 'Dashboard'}</h2>{config.deskripsi && <p>{config.deskripsi}</p>}</div>
+        <div>{config.tanpa_judul !== 'ya' && <h2>{config.judul || dash?.name || 'Dashboard'}</h2>}{config.deskripsi && <p>{config.deskripsi}</p>}</div>
         <div className="dbx-alat">
           <span className="dbx-mode">{mode === 'TEST' ? 'Data uji (Test)' : 'Data Live'}</span>
           {waktu && <span>Diperbarui {waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>}

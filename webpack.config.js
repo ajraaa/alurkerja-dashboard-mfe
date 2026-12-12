@@ -22,10 +22,8 @@ module.exports = (_env, argv) => ({
       name: 'dashboard_viewer',
       filename: 'remoteEntry.js',
       exposes: { './Dashboard': './src/Dashboard.jsx' },
-      shared: {
-        react: { singleton: true, requiredVersion: false },
-        'react-dom': { singleton: true, requiredVersion: false },
-      },
+      // react-dom tidak dibagikan: komponen ini tidak memakainya, hanya halaman contoh.
+      shared: { react: { singleton: true, requiredVersion: false } },
     }),
     new HtmlWebpackPlugin({ template: './src/index.html', chunks: ['main'] }),
   ],

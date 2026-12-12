@@ -27,6 +27,7 @@ Konfigurasi tambahan (`additional_mfe_config`, semua berupa teks):
 |---|---|---|
 | `dashboard_id` | ya | ID dashboard di Studio |
 | `judul`, `deskripsi` | tidak | Pengganti judul dan teks pembuka |
+| `tanpa_judul` | tidak | `ya` bila judul sudah ditampilkan oleh External Page |
 | `baris_awal` | tidak | 10, 20, 50, atau 100 (bawaan 10) |
 | `tenant_id`, `mode`, `api_base` | tidak | Hanya bila nilai dari App tidak terbaca |
 
