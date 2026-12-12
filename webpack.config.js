@@ -1,0 +1,34 @@
+const path = require('path');
+const { ModuleFederationPlugin } = require('webpack').container;
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = (_env, argv) => ({
+  entry: './src/index.js',
+  output: {
+    path: path.resolve(__dirname, 'dist'),
+    filename: '[name].[contenthash:10].js',
+    publicPath: 'auto', // mengikuti lokasi remoteEntry.js
+    uniqueName: 'dashboard_viewer',
+    clean: true,
+  },
+  devtool: argv.mode === 'production' ? false : 'source-map',
+  resolve: { extensions: ['.jsx', '.js'] },
+  module: {
+    // JSX klasik: elemen dibuat oleh React milik host, jadi aman untuk beda versi React.
+    rules: [{ test: /\.jsx?$/, include: path.resolve(__dirname, 'src'), loader: 'esbuild-loader', options: { target: 'es2020', loader: 'jsx' } }],
+  },
+  plugins: [
+    new ModuleFederationPlugin({
+      name: 'dashboard_viewer',
+      filename: 'remoteEntry.js',
+      exposes: { './Dashboard': './src/Dashboard.jsx' },
+      shared: {
+        react: { singleton: true, requiredVersion: false },
+        'react-dom': { singleton: true, requiredVersion: false },
+      },
+    }),
+    new HtmlWebpackPlugin({ template: './src/index.html', chunks: ['main'] }),
+  ],
+  devServer: { port: 4173, headers: { 'Access-Control-Allow-Origin': '*' } },
+  performance: { hints: false },
+});
