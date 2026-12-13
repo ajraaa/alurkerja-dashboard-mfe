@@ -63,16 +63,21 @@ export function Batang({ baris, kolomLabel, kolomNilai, desimal, klik, tip }) {
 export function Bagian({ baris, kolomLabel, kolomNilai, tip }) {
   const data = baris.map((b, i) => ({ nama: namaLabel(b[kolomLabel]), nilai: keAngka(b[kolomNilai]) ?? 0, warna: WARNA[i % WARNA.length] }));
   const total = data.reduce((a, d) => a + d.nilai, 0);
-  const persen = (n) => (total > 0 ? `${angka((n / total) * 100, 0)}%` : '0%');
+  // Pembulatan sisa terbesar, supaya persentase selalu berjumlah 100%.
+  const bulat = data.map((d) => (total > 0 ? (d.nilai / total) * 100 : 0));
+  const dasar = bulat.map(Math.floor);
+  let sisa = total > 0 ? 100 - dasar.reduce((a, b) => a + b, 0) : 0;
+  bulat.map((b, i) => [b - dasar[i], i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (sisa > 0) { dasar[i] += 1; sisa -= 1; } });
+  const persen = (i) => `${dasar[i]}%`;
   return (
     <div>
       <div className="dbx-utuh" aria-hidden="true">
-        {data.filter((d) => d.nilai > 0).map((d) => (
-          <span key={d.nama} style={{ flex: `${d.nilai} 1 0`, background: d.warna }} {...petunjuk(tip, { nilai: angka(d.nilai), nama: d.nama, catatan: `${persen(d.nilai)} dari ${angka(total)}` })} />
+        {data.map((d, i) => d.nilai > 0 && (
+          <span key={d.nama} style={{ flex: `${d.nilai} 1 0`, background: d.warna }} {...petunjuk(tip, { nilai: angka(d.nilai), nama: d.nama, catatan: `${persen(i)} dari ${angka(total)}` })} />
         ))}
       </div>
       <ul className="dbx-legenda">
-        {data.map((d) => <li key={d.nama}><i style={{ background: d.warna }} /><span>{d.nama}</span><span className="dbx-angka">{angka(d.nilai)}</span><span>{persen(d.nilai)}</span></li>)}
+        {data.map((d, i) => <li key={d.nama}><i style={{ background: d.warna }} /><span>{d.nama}</span><span className="dbx-angka">{angka(d.nilai)}</span><span>{persen(i)}</span></li>)}
       </ul>
     </div>
   );
