@@ -22,8 +22,18 @@ export const CSS = `
 .dbx .dbx-tab button[aria-selected=true]{color:var(--teks);font-weight:600;border-color:var(--teks)}
 .dbx-saring{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
 .dbx-isian{display:grid;gap:4px;font-size:13px;color:var(--redup)}
-.dbx-periode{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;flex:1 1 100%}
-.dbx-ringkas{display:grid;gap:2px;align-self:flex-end;align-content:center;min-height:36px;font-size:13px;color:var(--redup);max-width:60ch}
+.dbx-periode{display:grid;gap:10px;flex:1 1 100%}
+.dbx-baris-filter{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 12px;align-items:center}
+.dbx-label{font-size:13px;color:var(--redup)}
+.dbx-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbx .dbx-chip{height:32px;padding:0 12px;border:1px solid var(--garis);border-radius:999px;background:var(--kartu);color:var(--teks);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dbx .dbx-chip:hover{background:var(--halus)}
+.dbx .dbx-chip[aria-pressed=true]{background:var(--teks);border-color:var(--teks);color:var(--kartu);font-weight:500}
+.dbx-pemisah{width:1px;height:20px;margin:0 4px;background:var(--garis)}
+.dbx-rentang .dbx-kolom{height:32px;width:160px}
+.dbx-rentang[data-aktif=true] .dbx-kolom{border-color:var(--teks)}
+.dbx-rentang span{color:var(--redup)}
+.dbx-ringkas{display:grid;gap:2px;font-size:13px;color:var(--redup);max-width:75ch;padding-left:140px;margin:2px 0 0}
 .dbx-ringkas b{font-weight:600;color:var(--teks)}
 .dbx-kolom{height:36px;padding:0 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu);color:var(--teks)}
 .dbx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
@@ -79,7 +89,7 @@ export const CSS = `
 .dbx-tip span{color:var(--redup)}
 .dbx-panel{width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 64px);padding:20px;border:1px solid var(--garis);border-radius:16px;background:var(--kartu);color:var(--teks)}
 .dbx-panel::backdrop{background:rgba(0,0,0,.4)}
-@container (max-width:860px){.dbx-kartu{grid-column:span 12}.dbx-kartu[data-jenis=number]{grid-column:span 6}}
+@container (max-width:860px){.dbx-baris-filter{grid-template-columns:1fr}.dbx-ringkas{padding-left:0}.dbx-kartu{grid-column:span 12}.dbx-kartu[data-jenis=number]{grid-column:span 6}}
 @container (max-width:460px){.dbx-kartu[data-jenis=number]{grid-column:span 12}}
 @media (prefers-reduced-motion:reduce){.dbx-kartu{transition:none}}
 `;

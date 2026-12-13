@@ -1,10 +1,8 @@
 import React from 'react';
 
-const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-export const PILIHAN_PERIODE = [
-  ['semua', 'Semua waktu'], ['hari_ini', 'Hari ini'], ['7_hari', '7 hari terakhir'], ['30_hari', '30 hari terakhir'],
-  ['bulan_ini', 'Bulan ini'], ['bulan_lalu', 'Bulan lalu'], ['tahun_ini', 'Tahun ini'], ['bulan', 'Pilih bulan dan tahun'], ['rentang', 'Rentang tanggal'],
-];
+const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const CEPAT = [['semua', 'Semua waktu'], ['hari_ini', 'Hari ini'], ['7_hari', '7 hari'], ['30_hari', '30 hari'], ['bulan_ini', 'Bulan ini'], ['bulan_lalu', 'Bulan lalu'], ['tahun_ini', 'Tahun ini']];
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const geser = (d, hari) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + hari);
@@ -21,6 +19,7 @@ export function hitungPeriode(p, kini = new Date()) {
     case 'bulan_ini': return { dari: iso(new Date(y, m, 1)), sampai: iso(new Date(y, m + 1, 0)) };
     case 'bulan_lalu': return { dari: iso(new Date(y, m - 1, 1)), sampai: iso(new Date(y, m, 0)) };
     case 'tahun_ini': return { dari: `${y}-01-01`, sampai: `${y}-12-31` };
+    case 'tahun': { const th = Number(p.tahun ?? y); return { dari: `${th}-01-01`, sampai: `${th}-12-31` }; }
     case 'bulan': {
       const bl = Number(p.bulan ?? m), th = Number(p.tahun ?? y);
       return { dari: iso(new Date(th, bl, 1)), sampai: iso(new Date(th, bl + 1, 0)) };
@@ -41,46 +40,53 @@ export function labelPeriode(r) {
   return r.dari ? `Sejak ${fmt(r.dari)}` : `Sampai ${fmt(r.sampai)}`;
 }
 
+function Tombol({ aktif, onClick, children, label }) {
+  return <button type="button" className="dbx-chip" aria-pressed={aktif} aria-label={label} onClick={onClick}>{children}</button>;
+}
+
 export default function Periode({ nilai, ubah, rentang }) {
   const kini = new Date();
-  const tahun = Array.from({ length: 6 }, (_, i) => kini.getFullYear() + 1 - i);
-  const set = (perubahan) => ubah({ ...nilai, ...perubahan });
+  const tahunKini = kini.getFullYear();
+  const daftarTahun = Array.from({ length: 4 }, (_, i) => tahunKini - 3 + i);
+  const pakaiBulanTahun = nilai.jenis === 'bulan' || nilai.jenis === 'tahun';
+  const tahunTerpilih = pakaiBulanTahun ? Number(nilai.tahun ?? tahunKini) : null;
+  const rentangAktif = nilai.jenis === 'rentang';
+
+  const klikTahun = (t) => ubah(nilai.jenis === 'tahun' && tahunTerpilih === t ? { jenis: 'semua' } : { jenis: 'tahun', tahun: t });
+  const klikBulan = (b) => {
+    const th = tahunTerpilih ?? tahunKini;
+    if (nilai.jenis === 'bulan' && Number(nilai.bulan) === b && tahunTerpilih === th) ubah({ jenis: 'tahun', tahun: th }); // klik ulang = setahun penuh
+    else ubah({ jenis: 'bulan', bulan: b, tahun: th });
+  };
+  const ubahRentang = (bagian) => ubah({ jenis: 'rentang', dari: rentangAktif ? nilai.dari || '' : '', sampai: rentangAktif ? nilai.sampai || '' : '', ...bagian });
+
   return (
-    <div className="dbx-periode">
-      <label className="dbx-isian">Periode
-        <select className="dbx-kolom" value={nilai.jenis} onChange={(e) => {
-          const jenis = e.target.value;
-          if (jenis === 'bulan') set({ jenis, bulan: nilai.bulan ?? kini.getMonth(), tahun: nilai.tahun ?? kini.getFullYear() });
-          else if (jenis === 'rentang') set({ jenis, dari: nilai.dari || rentang?.dari || '', sampai: nilai.sampai || rentang?.sampai || '' });
-          else set({ jenis });
-        }}>
-          {PILIHAN_PERIODE.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-      </label>
-      {nilai.jenis === 'bulan' && (
-        <>
-          <label className="dbx-isian">Bulan
-            <select className="dbx-kolom" value={nilai.bulan} onChange={(e) => set({ bulan: Number(e.target.value) })}>
-              {BULAN.map((b, i) => <option key={b} value={i}>{b}</option>)}
-            </select>
-          </label>
-          <label className="dbx-isian">Tahun
-            <select className="dbx-kolom" value={nilai.tahun} onChange={(e) => set({ tahun: Number(e.target.value) })}>
-              {tahun.map((t) => <option key={t} value={t}>{t}</option>)}
-            </select>
-          </label>
-        </>
-      )}
-      {nilai.jenis === 'rentang' && (
-        <>
-          <label className="dbx-isian">Dari
-            <input className="dbx-kolom" type="date" value={nilai.dari || ''} max={nilai.sampai || undefined} onChange={(e) => set({ dari: e.target.value })} />
-          </label>
-          <label className="dbx-isian">Sampai
-            <input className="dbx-kolom" type="date" value={nilai.sampai || ''} min={nilai.dari || undefined} onChange={(e) => set({ sampai: e.target.value })} />
-          </label>
-        </>
-      )}
+    <div className="dbx-periode" role="group" aria-label="Filter periode">
+      <div className="dbx-baris-filter">
+        <span className="dbx-label">Periode</span>
+        <div className="dbx-chips">
+          {CEPAT.map(([v, l]) => <Tombol key={v} aktif={nilai.jenis === v} onClick={() => ubah({ jenis: v })}>{l}</Tombol>)}
+        </div>
+      </div>
+      <div className="dbx-baris-filter">
+        <span className="dbx-label">Tahun dan bulan</span>
+        <div className="dbx-chips">
+          {daftarTahun.map((t) => <Tombol key={t} aktif={tahunTerpilih === t} onClick={() => klikTahun(t)}>{t}</Tombol>)}
+          <span className="dbx-pemisah" aria-hidden="true" />
+          {BULAN.map((b, i) => (
+            <Tombol key={b} aktif={nilai.jenis === 'bulan' && Number(nilai.bulan) === i} label={`${BULAN_PANJANG[i]} ${tahunTerpilih ?? tahunKini}`} onClick={() => klikBulan(i)}>{b}</Tombol>
+          ))}
+        </div>
+      </div>
+      <div className="dbx-baris-filter">
+        <span className="dbx-label">Rentang tanggal</span>
+        <div className="dbx-chips dbx-rentang" data-aktif={rentangAktif}>
+          <input className="dbx-kolom" type="date" aria-label="Dari tanggal" value={rentangAktif ? nilai.dari || '' : ''} onChange={(e) => ubahRentang({ dari: e.target.value })} />
+          <span aria-hidden="true">–</span>
+          <input className="dbx-kolom" type="date" aria-label="Sampai tanggal" value={rentangAktif ? nilai.sampai || '' : ''} onChange={(e) => ubahRentang({ sampai: e.target.value })} />
+          {rentangAktif && <button type="button" className="dbx-tombol" onClick={() => ubah({ jenis: 'semua' })}>Hapus</button>}
+        </div>
+      </div>
       <p className="dbx-ringkas" aria-live="polite">
         <b>{labelPeriode(rentang)}</b>
         {rentang && <span>Setiap kartu memakai tanggalnya sendiri, misalnya tanggal pengajuan, tanggal bayar, tanggal PO, atau tanggal invoice dibuat.</span>}
