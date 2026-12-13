@@ -3,7 +3,7 @@ import { buatKlien } from './api';
 import { angka, keAngka, keteranganKosong, urutanKolom } from './data';
 import { Bagian, Batang } from './Grafik';
 import Tabel from './Tabel';
-import Periode, { hitungPeriode } from './Periode';
+import Periode, { hitungPeriode, JENIS_SAH } from './Periode';
 import { CSS } from './styles';
 
 const JUMLAH = 'Jumlah_Data'; // pembatas baris di query; di sini diganti halaman dan dropdown
@@ -104,7 +104,7 @@ export default function Dashboard({ item, alurkerjaParams }) {
   const pDari = config.param_dari || 'tgl_dari', pSampai = config.param_sampai || 'tgl_sampai';
   const pakaiPeriode = config.filter_periode !== 'tidak';
   const kunciPeriode = `dbx-periode:${dashId}`;
-  const [periode, setPeriode] = useState(() => { try { const s = JSON.parse(window.localStorage.getItem(kunciPeriode)); if (s?.jenis) return s; } catch { /* abaikan */ } return { jenis: config.periode_awal || 'semua' }; });
+  const [periode, setPeriode] = useState(() => { try { const s = JSON.parse(window.localStorage.getItem(kunciPeriode)); if (JENIS_SAH.includes(s?.jenis)) return s; } catch { /* abaikan */ } return { jenis: config.periode_awal || 'semua' }; });
   useEffect(() => { try { window.localStorage.setItem(kunciPeriode, JSON.stringify(periode)); } catch { /* abaikan */ } }, [kunciPeriode, periode]);
   const rentang = useMemo(() => (pakaiPeriode ? hitungPeriode(periode) : null), [pakaiPeriode, periode]);
   const kunciRentang = rentang ? `${rentang.dari}|${rentang.sampai}` : '';

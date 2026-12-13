@@ -3,7 +3,9 @@ import React, { useEffect, useRef, useState } from 'react';
 const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const HARI = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
-const CEPAT = [['semua', 'Semua waktu'], ['hari_ini', 'Hari ini'], ['7_hari', '7 hari'], ['30_hari', '30 hari'], ['bulan_ini', 'Bulan ini'], ['bulan_lalu', 'Bulan lalu'], ['tahun_ini', 'Tahun ini']];
+const CEPAT = [['semua', 'Semua waktu'], ['hari_ini', 'Hari ini'], ['7_hari', '7 hari'], ['bulan_ini', 'Bulan ini'], ['tahun_ini', 'Tahun ini']];
+// Pilihan yang masih berlaku; pilihan lama yang tersimpan di browser (mis. 30 hari) dikembalikan ke Semua waktu.
+export const JENIS_SAH = [...CEPAT.map(([v]) => v), 'bulan', 'tahun', 'rentang'];
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const geser = (d, hari) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + hari);

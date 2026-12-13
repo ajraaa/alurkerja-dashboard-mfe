@@ -9,7 +9,7 @@ Bedanya dari dashboard bawaan:
 - Kolom tabel bisa diurutkan, dicari, dan diunduh sebagai CSV.
 - Parameter question yang punya daftar pilihan tampil sebagai dropdown.
 - Kartu tanpa data menampilkan keterangan.
-- Filter waktu dalam satu baris: pemilih bulan dan tahun, satu field rentang tanggal dengan kalender (klik tanggal awal lalu akhir), dan tombol pilihan cepat (semua waktu, hari ini, 7 atau 30 hari, bulan ini, bulan lalu, tahun ini). Pilihan disimpan per dashboard di browser.
+- Filter waktu dalam satu baris: pemilih bulan dan tahun, satu field rentang tanggal dengan kalender (klik tanggal awal lalu akhir), dan tombol pilihan cepat (semua waktu, hari ini, 7 hari, bulan ini, tahun ini). Pilihan disimpan per dashboard di browser.
 
 Filter Periode mengirim `tgl_dari` dan `tgl_sampai` (format YYYY-MM-DD, keduanya inklusif) ke setiap question. Query memakainya lewat blok opsional, misalnya `[[AND c.start_time_ >= CAST({{tgl_dari}} AS date)]] [[AND c.start_time_ < CAST({{tgl_sampai}} AS date) + 1]]`. Parameter ini tidak perlu didaftarkan di Studio, jadi dashboard bawaan tidak berubah.
 
