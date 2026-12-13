@@ -3,6 +3,7 @@ import { buatKlien } from './api';
 import { angka, keAngka, keteranganKosong, urutanKolom } from './data';
 import { Bagian, Batang } from './Grafik';
 import Tabel from './Tabel';
+import Periode, { hitungPeriode } from './Periode';
 import { CSS } from './styles';
 
 const JUMLAH = 'Jumlah_Data'; // pembatas baris di query; di sini diganti halaman dan dropdown
@@ -96,6 +97,16 @@ export default function Dashboard({ item, alurkerjaParams }) {
   const [versi, setVersi] = useState(0);
   const [tip, setTip] = useState(null);
   const [buka, setBuka] = useState(null);
+  const pDari = config.param_dari || 'tgl_dari', pSampai = config.param_sampai || 'tgl_sampai';
+  const pakaiPeriode = config.filter_periode !== 'tidak';
+  const kunciPeriode = `dbx-periode:${dashId}`;
+  const [periode, setPeriode] = useState(() => { try { const s = JSON.parse(window.localStorage.getItem(kunciPeriode)); if (s?.jenis) return s; } catch { /* abaikan */ } return { jenis: config.periode_awal || 'semua' }; });
+  useEffect(() => { try { window.localStorage.setItem(kunciPeriode, JSON.stringify(periode)); } catch { /* abaikan */ } }, [kunciPeriode, periode]);
+  const rentang = useMemo(() => (pakaiPeriode ? hitungPeriode(periode) : null), [pakaiPeriode, periode]);
+  const kunciRentang = rentang ? `${rentang.dari}|${rentang.sampai}` : '';
+  const [rentangAktif, setRentangAktif] = useState(kunciRentang);
+  useEffect(() => { const t = setTimeout(() => setRentangAktif(kunciRentang), 400); return () => clearTimeout(t); }, [kunciRentang]); // tunggu isian selesai
+  const nilaiPeriode = useMemo(() => { if (!rentangAktif) return {}; const [d, s2] = rentangAktif.split('|'); return { [pDari]: d, [pSampai]: s2 }; }, [rentangAktif, pDari, pSampai]);
 
   // Ikuti tombol Test/Live di App tanpa perlu memuat ulang halaman.
   useEffect(() => { const t = setInterval(() => setMode(klien.mode()), 1500); return () => clearInterval(t); }, [klien]);
@@ -117,7 +128,7 @@ export default function Dashboard({ item, alurkerjaParams }) {
     .sort((a, b) => a.y - b.y || a.x - b.x), [dash, tab, pertanyaan]);
   const saringan = useMemo(() => {
     const m = new Map();
-    for (const k of kartu) for (const p of pertanyaan[k.question_id].parameters || []) if (p.name !== JUMLAH && !p.name.startsWith('__') && !m.has(p.name)) m.set(p.name, p);
+    for (const k of kartu) for (const p of pertanyaan[k.question_id].parameters || []) if (p.name !== JUMLAH && p.name !== pDari && p.name !== pSampai && !p.name.startsWith('__') && !m.has(p.name)) m.set(p.name, p);
     return [...m.values()];
   }, [kartu, pertanyaan]);
 
@@ -130,12 +141,12 @@ export default function Dashboard({ item, alurkerjaParams }) {
     let aktif = true;
     const ids = [...new Set(kartu.map((k) => k.question_id))];
     setMuat(Object.fromEntries(ids.map((i) => [i, true])));
-    Promise.all(ids.map((id) => klien.jalankan(id, parameter(pertanyaan[id]), dashId)
+    Promise.all(ids.map((id) => klien.jalankan(id, parameter(pertanyaan[id], nilaiPeriode), dashId)
       .then((b) => ({ baris: b }), (e) => { if (aktif && e.jenis === 'sesi') setGalat({ jenis: 'sesi', pesan: e.message }); return { baris: [], galat: e.message }; })
       .then((h) => { if (!aktif) return; setHasil((s) => ({ ...s, [id]: h })); setMuat((s) => ({ ...s, [id]: false })); })))
       .then(() => aktif && setWaktu(new Date()));
     return () => { aktif = false; };
-  }, [kartu, klien, parameter, mode]);
+  }, [kartu, klien, parameter, mode, nilaiPeriode]);
 
   const tampilTip = useCallback((isi, x, y) => {
     if (!isi) { setTip(null); return; }
@@ -149,7 +160,7 @@ export default function Dashboard({ item, alurkerjaParams }) {
     const rinci = pertanyaan[k.drill_down.question_id];
     const dasar = { judul: tanpaNomor(q.title), nilai: nama };
     setTip(null); setBuka(dasar);
-    klien.jalankan(k.drill_down.question_id, parameter(rinci || {}, isi), dashId)
+    klien.jalankan(k.drill_down.question_id, parameter(rinci || {}, { ...nilaiPeriode, ...isi }), dashId)
       .then((b) => setBuka({ ...dasar, hasil: b, kolom: urutanKolom(rinci?.query, b) }), (e) => setBuka({ ...dasar, galat: e.message }));
   };
 
@@ -171,13 +182,13 @@ export default function Dashboard({ item, alurkerjaParams }) {
         </div>
       )}
       {!dash && !galat && <div className="dbx-rangka" aria-label="Memuat dashboard" />}
+      {(pakaiPeriode || saringan.length > 0) && (
+        <div className="dbx-saring">{pakaiPeriode && <Periode nilai={periode} ubah={setPeriode} rentang={rentang} />}{saringan.map((p) => <Saringan key={p.name} p={p} klien={klien} dashId={dashId} nilai={saring[p.name] ?? p.default_value ?? ''} ubah={(v) => setSaring((s) => ({ ...s, [p.name]: v }))} />)}</div>
+      )}
       {tabs.length > 1 && (
         <div className="dbx-tab" role="tablist">
           {tabs.map((t) => <button key={t.id} type="button" role="tab" aria-selected={t.id === tab} onClick={() => setTab(t.id)}>{t.name}</button>)}
         </div>
-      )}
-      {saringan.length > 0 && (
-        <div className="dbx-saring">{saringan.map((p) => <Saringan key={p.name} p={p} klien={klien} dashId={dashId} nilai={saring[p.name] ?? p.default_value ?? ''} ubah={(v) => setSaring((s) => ({ ...s, [p.name]: v }))} />)}</div>
       )}
       <div className="dbx-grid" role="tabpanel">
         {kartu.map((k) => {

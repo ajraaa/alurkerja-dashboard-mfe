@@ -9,6 +9,9 @@ Bedanya dari dashboard bawaan:
 - Kolom tabel bisa diurutkan, dicari, dan diunduh sebagai CSV.
 - Parameter question yang punya daftar pilihan tampil sebagai dropdown.
 - Kartu tanpa data menampilkan keterangan.
+- Filter Periode: semua waktu, hari ini, 7 atau 30 hari terakhir, bulan ini, bulan lalu, tahun ini, bulan dan tahun tertentu, atau rentang tanggal. Pilihan disimpan per dashboard di browser.
+
+Filter Periode mengirim `tgl_dari` dan `tgl_sampai` (format YYYY-MM-DD, keduanya inklusif) ke setiap question. Query memakainya lewat blok opsional, misalnya `[[AND c.start_time_ >= CAST({{tgl_dari}} AS date)]] [[AND c.start_time_ < CAST({{tgl_sampai}} AS date) + 1]]`. Parameter ini tidak perlu didaftarkan di Studio, jadi dashboard bawaan tidak berubah.
 
 ## Memasang di AlurKerja
 
@@ -27,6 +30,9 @@ Konfigurasi tambahan (`additional_mfe_config`, semua berupa teks):
 |---|---|---|
 | `dashboard_id` | ya | ID dashboard di Studio |
 | `judul`, `deskripsi` | tidak | Pengganti judul dan teks pembuka |
+| `filter_periode` | tidak | `tidak` untuk menyembunyikan filter Periode (bawaan tampil) |
+| `periode_awal` | tidak | Pilihan awal: `semua` (bawaan), `bulan_ini`, `tahun_ini`, dll. |
+| `param_dari`, `param_sampai` | tidak | Nama parameter tanggal di query (bawaan `tgl_dari`, `tgl_sampai`) |
 | `tanpa_judul` | tidak | `ya` bila judul sudah ditampilkan oleh External Page |
 | `baris_awal` | tidak | 10, 20, 50, atau 100 (bawaan 10) |
 | `tenant_id`, `mode`, `api_base` | tidak | Hanya bila nilai dari App tidak terbaca |

@@ -22,6 +22,9 @@ export const CSS = `
 .dbx .dbx-tab button[aria-selected=true]{color:var(--teks);font-weight:600;border-color:var(--teks)}
 .dbx-saring{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
 .dbx-isian{display:grid;gap:4px;font-size:13px;color:var(--redup)}
+.dbx-periode{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;flex:1 1 100%}
+.dbx-ringkas{display:grid;gap:2px;align-self:flex-end;align-content:center;min-height:36px;font-size:13px;color:var(--redup);max-width:60ch}
+.dbx-ringkas b{font-weight:600;color:var(--teks)}
 .dbx-kolom{height:36px;padding:0 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu);color:var(--teks)}
 .dbx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
 .dbx-kartu{grid-column:span var(--lebar,12);display:flex;flex-direction:column;min-width:0;padding:18px 20px;border:1px solid var(--garis);border-radius:14px;background:var(--kartu);transition:opacity .15s}
