@@ -18,7 +18,7 @@ function Kosong({ judul, pesan }) {
   return <div className="dbx-kosong"><b>{judul}</b>{pesan}</div>;
 }
 
-function Isi({ q, hasil, baris, klik, tip, judul }) {
+function Isi({ q, hasil, baris, klik, tip, judul, adaPeriode }) {
   const cfg = q.chart_config || {};
   if (hasil.galat) return <Kosong judul="Data belum bisa ditampilkan" pesan={hasil.galat} />;
   const kolom = urutanKolom(q.query, hasil.baris);
@@ -29,7 +29,11 @@ function Isi({ q, hasil, baris, klik, tip, judul }) {
     return <div className="dbx-nilai" data-nol={!n}>{satuan === 'Rp' ? 'Rp' : ''}{angka(n ?? 0, desimal)}{satuan === 'hari' ? ' hari' : ''}</div>;
   }
   const kosong = keteranganKosong(hasil.baris, kolom);
-  if (kosong) return <Kosong {...kosong} />;
+  if (kosong) return <Kosong {...kosong} judul={adaPeriode ? 'Tidak ada data pada periode ini' : kosong.judul} pesan={adaPeriode ? 'Coba periode lain, atau pilih Semua waktu.' : kosong.pesan} />;
+  // Grafik yang semua nilainya nol tidak menyampaikan apa-apa.
+  const grafik = ['bar', 'line', 'area', 'pie', 'funnel'].includes(q.visualization_type);
+  const kolomNilai = ['pie', 'funnel'].includes(q.visualization_type) ? (cfg.value_column || kolom[1]) : (cfg.y_axis || [kolom[1]])[0];
+  if (grafik && hasil.baris.every((b) => !keAngka(b[kolomNilai]))) return <Kosong judul={adaPeriode ? 'Tidak ada data pada periode ini' : 'Belum ada data'} pesan={adaPeriode ? 'Coba periode lain, atau pilih Semua waktu.' : ''} />;
   if (['bar', 'line', 'area'].includes(q.visualization_type)) {
     return <Batang baris={hasil.baris} kolomLabel={cfg.x_axis || kolom[0]} kolomNilai={(cfg.y_axis || [kolom[1]])[0]} desimal={desimal} klik={klik} tip={tip} />;
   }
@@ -198,7 +202,7 @@ export default function Dashboard({ item, alurkerjaParams }) {
           return (
             <section key={k.i} className="dbx-kartu" data-jenis={q.visualization_type} data-muat={!!(muat[q.id] && h)} style={{ '--lebar': k.w }} aria-label={judul}>
               <div className="dbx-judul"><div><h3>{judul}</h3>{q.description && <p>{q.description}</p>}</div></div>
-              {h ? <Isi q={q} hasil={h} baris={ukuran} judul={judul} tip={tampilTip} klik={k.drill_down?.question_id ? bukaRincian(k, q) : null} /> : <div className="dbx-rangka" aria-label="Memuat data" />}
+              {h ? <Isi q={q} hasil={h} baris={ukuran} judul={judul} adaPeriode={!!rentangAktif} tip={tampilTip} klik={k.drill_down?.question_id ? bukaRincian(k, q) : null} /> : <div className="dbx-rangka" aria-label="Memuat data" />}
             </section>
           );
         })}
