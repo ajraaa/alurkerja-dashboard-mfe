@@ -22,19 +22,40 @@ export const CSS = `
 .dbx .dbx-tab button[aria-selected=true]{color:var(--teks);font-weight:600;border-color:var(--teks)}
 .dbx-saring{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
 .dbx-isian{display:grid;gap:4px;font-size:13px;color:var(--redup)}
-.dbx-periode{display:grid;gap:10px;flex:1 1 100%}
-.dbx-baris-filter{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 12px;align-items:center}
-.dbx-label{font-size:13px;color:var(--redup)}
+.dbx-periode{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;flex:1 1 100%}
+.dbx-label{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--redup);margin-right:2px}
+.dbx-pilih{position:relative}
+.dbx .dbx-field{display:inline-flex;align-items:center;gap:8px;height:36px;min-width:170px;padding:0 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu);color:var(--teks);font-size:13.5px;white-space:nowrap}
+.dbx .dbx-field:hover{background:var(--halus)}
+.dbx .dbx-field[data-aktif=true]{border-color:var(--teks)}
+.dbx-field svg{width:16px;height:16px;flex:none;color:var(--redup)}
+.dbx-field .kosong{color:var(--redup)}
 .dbx-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dbx .dbx-chip{height:32px;padding:0 12px;border:1px solid var(--garis);border-radius:999px;background:var(--kartu);color:var(--teks);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dbx .dbx-chip{height:30px;padding:0 12px;border:1px solid var(--garis);border-radius:999px;background:var(--kartu);color:var(--teks);font-size:13px;white-space:nowrap}
 .dbx .dbx-chip:hover{background:var(--halus)}
 .dbx .dbx-chip[aria-pressed=true]{background:var(--teks);border-color:var(--teks);color:var(--kartu);font-weight:500}
-.dbx-pemisah{width:1px;height:20px;margin:0 4px;background:var(--garis)}
-.dbx-rentang .dbx-kolom{height:32px;width:160px}
-.dbx-rentang[data-aktif=true] .dbx-kolom{border-color:var(--teks)}
-.dbx-rentang span{color:var(--redup)}
-.dbx-ringkas{display:grid;gap:2px;font-size:13px;color:var(--redup);max-width:75ch;padding-left:140px;margin:2px 0 0}
-.dbx-ringkas b{font-weight:600;color:var(--teks)}
+.dbx-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:284px;padding:12px;border:1px solid var(--garis);border-radius:14px;background:var(--kartu);box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.dbx-pop-kepala{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dbx-pop-kepala b{font-size:14px;font-weight:600}
+.dbx .dbx-ikon{width:30px;height:30px;border-radius:8px;font-size:18px;line-height:1;color:var(--redup)}
+.dbx .dbx-ikon:hover{background:var(--halus);color:var(--teks)}
+.dbx-grid-bulan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dbx .dbx-sel{height:36px;border-radius:8px;font-size:13px}
+.dbx .dbx-sel:hover{background:var(--halus)}
+.dbx .dbx-sel[aria-pressed=true]{background:var(--teks);color:var(--kartu);font-weight:500}
+.dbx-kal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
+.dbx-kal .hari{padding:4px 0;font-size:11.5px;color:var(--redup)}
+.dbx .dbx-tgl{height:34px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:0}
+.dbx .dbx-tgl:hover{background:var(--halus);border-radius:8px}
+.dbx .dbx-tgl[data-luar=true]{color:var(--redup);opacity:.55}
+.dbx .dbx-tgl[data-dalam=true]{background:var(--halus);border-radius:0}
+.dbx .dbx-tgl[data-hariini=true]{box-shadow:inset 0 0 0 1px var(--redup);border-radius:8px}
+.dbx .dbx-tgl[data-ujung=true]{background:var(--teks);color:var(--kartu);border-radius:8px;font-weight:600;opacity:1}
+.dbx-pop-kaki{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;color:var(--redup)}
+.dbx .dbx-teks{padding:4px 6px;border-radius:6px;font-size:13px;color:var(--teks);text-decoration:underline;text-underline-offset:3px}
+.dbx .dbx-teks:hover{background:var(--halus)}
+.dbx .dbx-teks[aria-pressed=true]{font-weight:600}
+.dbx-catatan{flex:1 1 100%;margin:0;font-size:12.5px;color:var(--redup)}
 .dbx-kolom{height:36px;padding:0 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu);color:var(--teks)}
 .dbx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
 .dbx-kartu{grid-column:span var(--lebar,12);display:flex;flex-direction:column;min-width:0;padding:18px 20px;border:1px solid var(--garis);border-radius:14px;background:var(--kartu);transition:opacity .15s}
@@ -89,7 +110,7 @@ export const CSS = `
 .dbx-tip span{color:var(--redup)}
 .dbx-panel{width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 64px);padding:20px;border:1px solid var(--garis);border-radius:16px;background:var(--kartu);color:var(--teks)}
 .dbx-panel::backdrop{background:rgba(0,0,0,.4)}
-@container (max-width:860px){.dbx-baris-filter{grid-template-columns:1fr}.dbx-ringkas{padding-left:0}.dbx-kartu{grid-column:span 12}.dbx-kartu[data-jenis=number]{grid-column:span 6}}
+@container (max-width:860px){.dbx-kartu{grid-column:span 12}.dbx-kartu[data-jenis=number]{grid-column:span 6}}
 @container (max-width:460px){.dbx-kartu[data-jenis=number]{grid-column:span 12}}
 @media (prefers-reduced-motion:reduce){.dbx-kartu{transition:none}}
 `;
