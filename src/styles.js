@@ -1,25 +1,28 @@
-// Warna permukaan dan teks mengikuti token tema App; warna data sudah diuji untuk buta warna.
+// Biru mengikuti warna resmi AlurKerja (logo, situs, App): #226ABE, #297FE4, #3F97FF, #EDF9FF. Kuning, ungu, hijau
+// sama dengan komponen halaman lain di workspace. Permukaan dan teks mengikuti token tema App. Urutan --s1..--s4 sudah
+// diuji untuk buta warna di mode terang dan gelap; jangan ditukar tanpa menguji ulang.
 export const CSS = `
-.dbx{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--kartu:var(--card,#fff);--teks:var(--foreground,#191919);--redup:var(--muted-foreground,#666);--garis:var(--border,#e5e5e5);--halus:var(--muted,#f5f5f5);
+.dbx{--s1:#226abe;--s2:#d97706;--s3:#7c3aed;--s4:#16a34a;--utama:#226abe;--utama-isi:#226abe;--utama-di:#fff;--utama-lembut:#edf9ff;--uji:#b45309;--uji-lembut:#fffbeb;--uji-garis:#fde68a;--live:#166534;--live-lembut:#f0fdf4;--live-garis:#bbf7d0;--kartu:var(--card,#fff);--teks:var(--foreground,#191919);--redup:var(--muted-foreground,#666);--garis:var(--border,#e5e5e5);--halus:var(--muted,#f5f5f5);
   position:relative;container-type:inline-size;color:var(--teks);font-size:14px;line-height:1.5;text-align:left}
-.dark .dbx{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
+.dark .dbx{--s1:#297fe4;--s2:#d97706;--s3:#9061f9;--s4:#16a34a;--utama:#3f97ff;--utama-isi:#3f97ff;--utama-di:#0b1a2b;--utama-lembut:#142a45;--uji:#fbbf24;--uji-lembut:#2e2410;--uji-garis:#5c4510;--live:#86efac;--live-lembut:#12291a;--live-garis:#1f4d2e}
 .dbx *{box-sizing:border-box}
 .dbx h2,.dbx h3,.dbx p{margin:0}
 .dbx button,.dbx input,.dbx select{font:inherit;color:inherit}
 .dbx button{cursor:pointer;background:none;border:0;padding:0}
-.dbx :focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.dbx :focus-visible{outline:2px solid var(--utama);outline-offset:2px}
 .dbx-kepala{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
 .dbx-kepala h2{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .dbx-kepala p{color:var(--redup);max-width:65ch}
 .dbx-alat{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--redup);font-size:13px}
-.dbx-mode{padding:2px 10px;border-radius:999px;background:var(--halus);color:var(--teks)}
+.dbx-mode{padding:2px 10px;border:1px solid var(--uji-garis);border-radius:999px;background:var(--uji-lembut);color:var(--uji);font-weight:500}
+.dbx-mode[data-live=true]{border-color:var(--live-garis);background:var(--live-lembut);color:var(--live)}
 .dbx .dbx-tombol{height:34px;padding:0 14px;border:1px solid var(--garis);border-radius:999px;background:var(--kartu);color:var(--teks);font-size:13px;white-space:nowrap}
 .dbx .dbx-tombol:hover:not(:disabled){background:var(--halus)}
 .dbx .dbx-tombol:disabled{opacity:.45;cursor:default}
 .dbx-tab{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;border-bottom:1px solid var(--garis);margin-bottom:20px}
 .dbx .dbx-tab button{padding:10px 14px;color:var(--redup);white-space:nowrap;border-bottom:2px solid transparent}
 .dbx .dbx-tab button:hover{color:var(--teks)}
-.dbx .dbx-tab button[aria-selected=true]{color:var(--teks);font-weight:600;border-color:var(--teks)}
+.dbx .dbx-tab button[aria-selected=true]{color:var(--utama);font-weight:600;border-color:var(--utama)}
 .dbx-saring{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
 .dbx-isian{display:grid;gap:4px;font-size:13px;color:var(--redup)}
 .dbx-periode{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;flex:1 1 100%}
@@ -27,13 +30,14 @@ export const CSS = `
 .dbx-pilih{position:relative}
 .dbx .dbx-field{display:inline-flex;align-items:center;gap:8px;height:36px;min-width:170px;padding:0 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu);color:var(--teks);font-size:13.5px;white-space:nowrap}
 .dbx .dbx-field:hover{background:var(--halus)}
-.dbx .dbx-field[data-aktif=true]{border-color:var(--teks)}
+.dbx .dbx-field[data-aktif=true]{border-color:var(--utama);background:var(--utama-lembut);color:var(--utama)}
+.dbx-field[data-aktif=true] svg{color:var(--utama)}
 .dbx-field svg{width:16px;height:16px;flex:none;color:var(--redup)}
 .dbx-field .kosong{color:var(--redup)}
 .dbx-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dbx .dbx-chip{height:30px;padding:0 12px;border:1px solid var(--garis);border-radius:999px;background:var(--kartu);color:var(--teks);font-size:13px;white-space:nowrap}
 .dbx .dbx-chip:hover{background:var(--halus)}
-.dbx .dbx-chip[aria-pressed=true]{background:var(--teks);border-color:var(--teks);color:var(--kartu);font-weight:500}
+.dbx .dbx-chip[aria-pressed=true]{background:var(--utama-lembut);border-color:var(--utama);color:var(--utama);font-weight:500}
 .dbx-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:284px;padding:12px;border:1px solid var(--garis);border-radius:14px;background:var(--kartu);box-shadow:0 12px 32px rgba(0,0,0,.14)}
 .dbx-pop-kepala{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .dbx-pop-kepala b{font-size:14px;font-weight:600}
@@ -42,17 +46,17 @@ export const CSS = `
 .dbx-grid-bulan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .dbx .dbx-sel{height:36px;border-radius:8px;font-size:13px}
 .dbx .dbx-sel:hover{background:var(--halus)}
-.dbx .dbx-sel[aria-pressed=true]{background:var(--teks);color:var(--kartu);font-weight:500}
+.dbx .dbx-sel[aria-pressed=true]{background:var(--utama-isi);color:var(--utama-di);font-weight:500}
 .dbx-kal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
 .dbx-kal .hari{padding:4px 0;font-size:11.5px;color:var(--redup)}
 .dbx .dbx-tgl{height:34px;font-size:13px;font-variant-numeric:tabular-nums;border-radius:0}
 .dbx .dbx-tgl:hover{background:var(--halus);border-radius:8px}
 .dbx .dbx-tgl[data-luar=true]{color:var(--redup);opacity:.55}
-.dbx .dbx-tgl[data-dalam=true]{background:var(--halus);border-radius:0}
-.dbx .dbx-tgl[data-hariini=true]{box-shadow:inset 0 0 0 1px var(--redup);border-radius:8px}
-.dbx .dbx-tgl[data-ujung=true]{background:var(--teks);color:var(--kartu);border-radius:8px;font-weight:600;opacity:1}
+.dbx .dbx-tgl[data-dalam=true]{background:var(--utama-lembut);border-radius:0}
+.dbx .dbx-tgl[data-hariini=true]{box-shadow:inset 0 0 0 1px var(--utama);border-radius:8px}
+.dbx .dbx-tgl[data-ujung=true]{background:var(--utama-isi);color:var(--utama-di);border-radius:8px;font-weight:600;opacity:1}
 .dbx-pop-kaki{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;color:var(--redup)}
-.dbx .dbx-teks{padding:4px 6px;border-radius:6px;font-size:13px;color:var(--teks);text-decoration:underline;text-underline-offset:3px}
+.dbx .dbx-teks{padding:4px 6px;border-radius:6px;font-size:13px;color:var(--utama);text-decoration:underline;text-underline-offset:3px}
 .dbx .dbx-teks:hover{background:var(--halus)}
 .dbx .dbx-teks[aria-pressed=true]{font-weight:600}
 .dbx-catatan{flex:1 1 100%;margin:0;font-size:12.5px;color:var(--redup)}

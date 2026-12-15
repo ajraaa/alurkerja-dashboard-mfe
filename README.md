@@ -48,6 +48,7 @@ npm run deploy   # build lalu kirim ke branch gh-pages
 
 ## Catatan
 
+- Warna diatur di baris atas `src/styles.js`. Biru mengikuti warna resmi AlurKerja (`#226ABE`, mode gelap `#297FE4` dan `#3F97FF`); grafik bagian memakai urutan biru, kuning, ungu, hijau. Urutannya sudah diuji untuk buta warna, jadi uji ulang bila diganti.
 - Data diambil memakai token pengguna yang sedang login, jadi hak aksesnya mengikuti AlurKerja. Tidak ada token atau data yang disimpan di repo ini.
 - API yang dipakai adalah API yang dipanggil App sendiri dan belum didokumentasikan, jadi bisa berubah.
 - Token hanya diterima sekali saat halaman dibuka. Bila sudah kedaluwarsa, halaman meminta dimuat ulang.

@@ -175,7 +175,7 @@ export default function Dashboard({ item, alurkerjaParams }) {
       <header className="dbx-kepala">
         <div>{config.tanpa_judul !== 'ya' && <h2>{config.judul || dash?.name || 'Dashboard'}</h2>}{config.deskripsi && <p>{config.deskripsi}</p>}</div>
         <div className="dbx-alat">
-          <span className="dbx-mode">{mode === 'TEST' ? 'Data uji (Test)' : 'Data Live'}</span>
+          <span className="dbx-mode" data-live={mode !== 'TEST'}>{mode === 'TEST' ? 'Data uji (Test)' : 'Data Live'}</span>
           {waktu && <span>Diperbarui {waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>}
           <button type="button" className="dbx-tombol" onClick={() => setVersi((v) => v + 1)}>Perbarui</button>
         </div>
